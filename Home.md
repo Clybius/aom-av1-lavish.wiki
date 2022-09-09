@@ -1,0 +1,18 @@
+### Overview of custom parameters and arguments
+
+* dq-modulate = Takes arguments (0..(1)). 0 will enable a switch in the aomenc code to utilize **variance deltaq** for deltaq-mode 2.
+* tpl-strength = Takes arguments (1..(100)..1000). A simple multiplier of tpl-strength-pos/neg. Can be used to increase deltaq strength/quantization changes.
+  1. -pos = Takes arguments (1..(100)..1000). A multiplier of upwards quantization (making parts lower quality,) can be used to increase/decrease the reduced bits in stationary parts of the image when using deltaq.
+  2. -neg = Takes arguments (1..(100)..1000). A multiplier of downwards quantization (making parts higher quality,) can be used to increase/decrease extra allocated bits to regions that are in-frame depending on importance in the frame.
+* vmaf-motion-mult = Takes arguments (1..(100)..1000). A multiplier of the vmaf motion delta qindex (allocating more bits to objects in motion,) preferably used to increase the bitrate to objects in motion.
+
+## Preferred params to start with for tuning:
+* tpl-strength = Commonly weakened when certain regions are visibly low quality in comparison to the rest of the objects in frame. Commonly raised in bit-starved scenarios to obtain higher perceivable quality.
+* vmaf-motion-mult = Very sensitive multiplier. Recommended to lower/raise by no more than 25 or so from the default of 100 (1.0x), depending on if you want more bits allocated to objects in motion.
+
+## "Where should I begin tuning for low-bitrate?"
+From personal experience(!), I recommend using wavelet deltaq (stock deltaq 2) along with a raised TPL-Strength, and a increased vmaf-motion-mult.
+
+! Any recommendation may not be optimal depending on your source. Nobody else is likely to have not encoded anything you're currently encoding, and best results can be achieved from trial, error, and memorization of how each setting affects what.
+
+Happy encoding!
