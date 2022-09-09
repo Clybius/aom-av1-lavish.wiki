@@ -2,7 +2,7 @@
 
 * dq-modulate = Takes arguments (0..(1)). 0 will enable a switch in the aomenc code to utilize **variance deltaq** for deltaq-mode 2.
 * tpl-strength = Takes arguments (1..(100)..1000). A simple multiplier of tpl-strength-pos/neg. Can be used to increase deltaq strength/quantization changes.
-  1. -pos = Takes arguments (1..(100)..1000). A multiplier of upwards quantization (making parts lower quality,) can be used to increase/decrease the reduced bits in stationary parts of the image when using deltaq.
+  1. -pos = Takes arguments (1..(100)..1000). A multiplier of upwards quantization (making parts lower quality,) can be used to increase/decrease the amount of reduced bits in stationary and moving out-of-frame objects when using deltaq.
   2. -neg = Takes arguments (1..(100)..1000). A multiplier of downwards quantization (making parts higher quality,) can be used to increase/decrease extra allocated bits to regions that are in-frame depending on importance in the frame.
 * vmaf-motion-mult = Takes arguments (1..(100)..1000). A multiplier of the vmaf motion delta qindex (allocating more bits to objects in motion,) preferably used to increase the bitrate to objects in motion. Only available when using any of the vmaf tunes.
 * ssim-rd-mult = Takes arguments (1..(100)..1000). A multiplier of the ssim_rdmult factor in aomenc. Can be used to raise or reduce the effects of extra SSIM RD tuning when using tune=ssim|ipq|ipq_vmaf_psy.
