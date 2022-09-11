@@ -13,6 +13,11 @@
 * tpl-strength = Commonly weakened when certain regions are visibly low quality in comparison to the rest of the objects in frame. Commonly raised in bit-starved scenarios to obtain higher perceivable quality.
 * vmaf-motion-mult = Very sensitive multiplier. Recommended to lower/raise by no more than 25 or so from the default of 100 (1.0x), depending on if you want more bits allocated to objects in motion.
 
+## "Where should I begin tuning for higher fidelity?"
+### DeltaQ Tuning
+This is where subjective things come into play. If you're noticing artifacts or visibly low framerate in certain regions of video that aren't in frame for long (or when people are moving behind an object,) you can _reduce tpl-strength-pos_ from the default of 100 to reduce the increase in quantizer for that region.
+If you're using a mode such as variance DQ2 (deltaq-mode=2 with dq-modulate=0,) it may help to reduce the tpl-strength-neg to reduce bitrate, and in turn, you can reduce cq-level (higher overall quality) to make the effects of it more consistent.
+
 ## "Where should I begin tuning for low-bitrate?"
 From personal experience(!), I recommend using wavelet deltaq (stock deltaq 2) along with a raised TPL-Strength, and a increased vmaf-motion-mult.
 
