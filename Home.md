@@ -5,7 +5,7 @@
   1. -pos = Takes arguments (1..(100)..1000). A multiplier of upwards quantization (making parts lower quality,) can be used to increase/decrease the amount of reduced bits in stationary and moving out-of-frame objects when using deltaq.
   2. -neg = Takes arguments (1..(100)..1000). A multiplier of downwards quantization (making parts higher quality,) can be used to increase/decrease extra allocated bits to regions that are in-frame depending on importance in the frame.
 * vmaf-motion-mult = Takes arguments (1..(100)..1000). A multiplier of the vmaf motion delta qindex (allocating more bits to objects in motion,) preferably used to increase the bitrate to objects in motion. Only available when using any of the vmaf tunes.
-* ssim-rd-mult = Takes arguments (1..(100)..1000). A multiplier of the ssim_rdmult factor in aomenc. Can be used to raise or reduce the effects of extra SSIM RD tuning when using tune=ssim|ipq|ipq_vmaf_psy.
+* ssim-rd-mult = Takes arguments (1..(100)..1000). A multiplier of the ssim_rdmult factor in aomenc. Can be used to raise or reduce the effects of extra SSIM RD tuning when using tune=ssim|ipq|ipq_vmaf_psy. (Mostly untested param, feel free to experiment.)
 * luma-bias = Takes arguments (0..(1)). Adds an energy bias depending on the content's luminance. It is recommended to keep this parameter untouched for fidelity purposes.
 
 ## Preferred params to start with for tuning:
