@@ -1,17 +1,17 @@
 ### Overview of custom parameters and arguments
 
 * dq-modulate = Takes arguments (0..(1)). 0 will enable a switch in the aomenc code to utilize **variance deltaq** for deltaq-mode 2.
-* tpl-strength = Takes arguments (1..(100)..1000). A simple multiplier of tpl-strength-pos/neg. Can be used to increase deltaq strength/quantization changes.
-  1. -pos = Takes arguments (1..(100)..1000). A multiplier of upwards quantization (making parts lower quality,) can be used to increase/decrease the amount of reduced bits in stationary and moving out-of-frame objects when using deltaq.
-  2. -neg = Takes arguments (1..(100)..1000). A multiplier of downwards quantization (making parts higher quality,) can be used to increase/decrease extra allocated bits to regions that are in-frame depending on importance in the frame.
+* delta-qindex-mult = Takes arguments (1..(100)..1000). A simple multiplier of tpl-strength-pos/neg. Can be used to increase deltaq strength/quantization changes.
+  1. -pos = Takes arguments (0..1000). A multiplier of upwards quantization (making parts lower quality,) can be used to increase/decrease the amount of reduced bits in stationary and moving out-of-frame objects when using deltaq.
+  2. -neg = Takes arguments (0..1000). A multiplier of downwards quantization (making parts higher quality,) can be used to increase/decrease extra allocated bits to regions that are in-frame depending on importance in the frame.
 * vmaf-motion-mult = Takes arguments (1..(100)..1000). A multiplier of the vmaf motion delta qindex (allocating more bits to objects in motion,) preferably used to increase the bitrate to objects in motion. Only available when using any of the vmaf tunes.
 * ssim-rd-mult = Takes arguments (1..(100)..1000). A multiplier of the ssim_rdmult factor in aomenc. Can be used to raise or reduce the effects of extra SSIM RD tuning when using tune=ssim|ipq|ipq_vmaf_psy. (Mostly untested param, feel free to experiment.)
 * luma-bias = Takes arguments (0..(1)). Adds an energy bias depending on the content's luminance. It is recommended to keep this parameter untouched for fidelity purposes.
-* chroma-q-offset = Takes arguments (-63..(0)..63). Change from default of 0 to override the automatic adjustment based on subsampling (-2 for 4:2:0, -1 4:2:2, 2 for 4:4:4)
+* chroma-q-offset-u/v = Takes arguments (-63..(0)..63). Change from default of 0 to override the automatic adjustment based on subsampling (-2 for 4:2:0, -1 4:2:2, 2 for 4:4:4)
 
 ## Preferred params to start with for tuning:
-* tpl-strength = Commonly weakened when certain regions are visibly low quality in comparison to the rest of the objects in frame. Commonly raised in bit-starved scenarios to obtain higher perceivable quality.
-* vmaf-motion-mult = Very sensitive multiplier. Recommended to lower/raise by no more than 25 or so from the default of 100 (1.0x), depending on if you want more bits allocated to objects in motion.
+* delta-qindex-mult = Commonly weakened when certain regions are visibly low quality in comparison to the rest of the objects in frame. Commonly raised in bit-starved scenarios to obtain higher perceivable quality.
+* vmaf-motion-mult = Rather sensitive multiplier. Recommended to lower/raise by no more than 50 or so from the default of 100 (1.0x), depending on if you want more bits allocated to objects in motion.
 
 ## "Where should I begin tuning for higher fidelity?"
 ### DeltaQ Tuning
