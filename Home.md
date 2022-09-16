@@ -14,6 +14,8 @@
 * vmaf-motion-mult = Rather sensitive multiplier. Recommended to lower/raise by no more than 50 or so from the default of 100 (1.0x), depending on if you want more bits allocated to objects in motion.
 
 ## "Where should I begin tuning for higher fidelity?"
+### --tune=butteraugli
+Butteraugli, like VMAF, is a metric to give a score of an image, in comparison to another image. Scores are measured in monitor height, where 2H is x2 the height of your monitor in distance. Due to the test conditions of Butteraugli, it is a very sensitive, yet very high quality metric. Due to this, we can utilize its functionality to improve encoder decisions. Butteraugli as of 9/16/2022 vastly outperforms other tunes in quality, and is only slightly slower than the new added-in VMAF tunes (ipq_vmaf_psy, vmaf_psy_qp), and faster than the stock vmaf tunes (vmaf, vmaf_neg, etc.)
 ### DeltaQ Tuning
 This is where subjective things come into play. If you're noticing artifacts or visibly low framerate in certain regions of video that aren't in frame for long (or when people are moving behind an object,) you can _reduce tpl-strength-pos_ from the default of 100 to reduce the increase in quantizer for that region.
 If you're using a mode such as variance DQ2 (deltaq-mode=2 with dq-modulate=0,) it may help to reduce the tpl-strength-neg to reduce bitrate, and in turn, you can reduce cq-level (higher overall quality) to make the overall quality a bit more consistent.
