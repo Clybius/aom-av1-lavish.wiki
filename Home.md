@@ -6,7 +6,7 @@
   2. -neg = Takes arguments (0..1000). A multiplier of downwards quantization (making parts higher quality,) can be used to increase/decrease extra allocated bits to regions that are in-frame depending on importance in the frame.
 * vmaf-motion-mult = Takes arguments (1..(100)..1000). A multiplier of the vmaf motion delta qindex (allocating more bits to objects in motion,) preferably used to increase the bitrate to objects in motion. Only available when using any of the vmaf tunes.
 * ssim-rd-mult = Takes arguments (1..(100)..1000). A multiplier of the ssim_rdmult factor in aomenc. Can be used to raise or reduce the effects of extra SSIM RD tuning when using tune=ssim|ipq|ipq_vmaf_psy. (Mostly untested param, feel free to experiment.)
-* luma-bias = Takes arguments (0..(1)). Adds an energy bias depending on the content's luminance. It is recommended to keep this parameter untouched for fidelity purposes.
+* luma-bias = Takes arguments (-5..(1)..5). Adds an energy bias depending on the content's luminance. It is recommended to keep this parameter untouched for fidelity purposes.
 * chroma-q-offset-u/v = Takes arguments (-63..(0)..63). Change from default of 0 to override the automatic adjustment based on subsampling (-2 for 4:2:0, -1 4:2:2, 3 for 4:4:4)
 
 ## Preferred params to start with for tuning:
