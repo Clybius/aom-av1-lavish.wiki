@@ -1,4 +1,4 @@
-### Overview of custom parameters and arguments
+# Overview of custom parameters and arguments
 
 * dq-modulate = Takes arguments (0..(1)). 0 will enable a switch in the aomenc code to utilize **variance deltaq** for deltaq-mode 2.
 * delta-qindex-mult = Takes arguments (1..(100)..1000). A simple multiplier of tpl-strength-pos/neg. Can be used to increase deltaq strength/quantization changes.
