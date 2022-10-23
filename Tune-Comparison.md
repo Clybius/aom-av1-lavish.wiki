@@ -2,7 +2,7 @@
 |----------------|------|--------------------|
 | lavish         |      | X                  |
 | lavish_fast    |      |                    |
-| lavish_vmaf_rd | X    | X                  |
+| lavish_vmaf_rd | X    |                    |
 | omni           |      |                    |
 
 ### tune=lavish
