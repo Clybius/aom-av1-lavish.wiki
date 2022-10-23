@@ -8,6 +8,9 @@
 * ssim-rd-mult = Takes arguments (1..(100)..1000). A multiplier of the ssim_rdmult factor in aomenc. Can be used to raise or reduce the effects of extra SSIM RD tuning when using tune=ssim|ipq|ipq_vmaf_psy. (Mostly untested param, feel free to experiment.)
 * luma-bias = Takes arguments (-5..(1)..5). Adds an energy bias depending on the content's luminance. It is recommended to keep this parameter untouched for fidelity purposes.
 * chroma-q-offset-u/v = Takes arguments (-63..(0)..63). Change from default of 0 to override the automatic adjustment based on subsampling (-2 for 4:2:0, -1 4:2:2, 3 for 4:4:4)
+* vmaf-preprocessing = Force VMAF preprocessing, can be used to obtain higher perceivable sharpness/fidelity.
+* loopfilter-sharpness = Adjust the sharpness of the loopfilter, increasing can remove some blur at the expense of further blocking artifacts.
+* enable-experimental-psy = Experimental frame decision from VP9's film tune parameter. Results may vary.
 
 ## Preferred params to start with for tuning:
 * delta-qindex-mult = Commonly weakened when certain regions are visibly low quality in comparison to the rest of the objects in frame. Commonly raised in bit-starved scenarios to obtain higher perceivable quality.
