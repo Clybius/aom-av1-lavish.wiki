@@ -11,6 +11,9 @@
 * vmaf-preprocessing = Force VMAF preprocessing, can be used to obtain higher perceivable sharpness/fidelity.
 * loopfilter-sharpness = Adjust the sharpness of the loopfilter, increasing can remove some blur at the expense of further blocking artifacts.
 * enable-experimental-psy = Experimental frame decision from VP9's film tune parameter. Results may vary.
+* vmaf-resize-factor = Changes the internal resolution for VMAF calculations. Only usable with a tune that utilizes VMAF RD.
+* vmaf-rd-mult = Multiplier for the rdmult value produced from VMNAF tuning. Can be used to increase/decrease rdmult in blocks prioritized by the specific tuning.
+* tpl-rd-mult = Multiplier for the rdmult value produced from the temporal layer model. Can be used to increase/decrease rdmult in blocks that are deemed of high importance (in-frame areas, objects of little motion, generally important blocks for overall efficiency).
 
 ## Preferred params to start with for tuning:
 * delta-qindex-mult = Commonly weakened when certain regions are visibly low quality in comparison to the rest of the objects in frame. Commonly raised in bit-starved scenarios to obtain higher perceivable quality.
