@@ -26,6 +26,11 @@ Butteraugli, like VMAF, is a metric to give a score of an image, in comparison t
 This is where subjective things come into play. If you're noticing artifacts or visibly low framerate in certain regions of video that aren't in frame for long (or when people are moving behind an object,) you can _reduce tpl-strength-pos_ from the default of 100 to reduce the increase in quantizer for that region.
 If you're using a mode such as variance DQ2 (deltaq-mode=2 with dq-modulate=0,) it may help to reduce the tpl-strength-neg to reduce bitrate, and in turn, you can reduce cq-level (higher overall quality) to make the overall quality a bit more consistent.
 
+## "What does x mean?"
+* **rdmult**: is a parameter used in the AOMedia Video 1 (AV1) encoder, specifically in the rate-distortion (RD) loop. It controls the trade-off between the quality of the encoded video (measured by the distortion) and the bitrate. A higher value of "rdmult" results in a lower bitrate but also lower quality video, while a lower value results in higher bitrate but higher quality video. This parameter can be adjusted to meet specific bitrate and quality requirements for a given video encoding task.
+
+* **HF asymmetry**: refers to the difference in the way the human visual system perceives high-frequency image information compared to low-frequency information. High-frequency information, such as fine details, textures, and edges, is generally perceived as more important than low-frequency information, such as smooth areas or large-scale structures. The Butteraugli metric accounts for this by assigning a higher weight to high-frequency differences when computing the overall similarity score.
+
 ## "Where should I begin tuning for low-bitrate?"
 From personal experience(!), I recommend using wavelet deltaq (stock deltaq 2) along with a raised TPL-Strength, and a increased vmaf-motion-mult.
 
